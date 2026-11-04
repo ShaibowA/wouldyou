@@ -7,12 +7,12 @@ var PREVIOUS_PAGE = "calend.html";
 var NEXT_PAGE = "place.html";
 
 var CHOICES = [
-  { emoji: "✨", label: "Shopping" },
-  { emoji: "✨", label: "Patinoire" },
-  { emoji: "✨", label: "Concert" },
-  { emoji: "✨", label: "Arcade Games" },
-  { emoji: "✨", label: "Sport" },
-  { emoji: "✏️", label: "Autre" }
+  { emoji: "🛍️", label: "Shopping" },
+  { emoji: "⛸️", label: "Patinoire" },
+  { emoji: "🎬", label: "Cinema" },
+  { emoji: "🎮", label: "Arcade Games" },
+  { emoji: "🎳", label: "Bowling" },
+  { emoji: "✏️", label: "Autre" },
 ];
 
 function contains(list, value) {
@@ -33,8 +33,16 @@ function Scene(props) {
       <span className="star star1">✦</span>
       <span className="star star2">✧</span>
 
-      <img className="frame frame-left" src="assets/img/activity/kmny.png" alt="" />
-      <img className="frame frame-right" src="assets/img/activity/Yoichi.png" alt="" />
+      <img
+        className="frame frame-left"
+        src="assets/img/activity/kmny.png"
+        alt=""
+      />
+      <img
+        className="frame frame-right"
+        src="assets/img/activity/Yoichi.png"
+        alt=""
+      />
       <main className="card">{props.children}</main>
     </div>
   );
@@ -85,7 +93,8 @@ function App() {
         } else if (invitation.answered === true) {
           setStatus("answered");
         } else if (sessionStorage.getItem("rdv") === null) {
-          window.location.href = PREVIOUS_PAGE + "?t=" + encodeURIComponent(token);
+          window.location.href =
+            PREVIOUS_PAGE + "?t=" + encodeURIComponent(token);
         } else {
           setStatus("ok");
         }
@@ -170,7 +179,7 @@ function App() {
   if (status === "answered") {
     return (
       <Scene>
-        <p className="title">Tu as déjà répondu 💌</p>
+        <p className="title">Tu as déjà répondu </p>
       </Scene>
     );
   }
@@ -210,7 +219,9 @@ function App() {
   return (
     <Scene>
       <div className="back-line">
-        <button className="button-back" onClick={goBack}>← Retour</button>
+        <button className="button-back" onClick={goBack}>
+          ← Retour
+        </button>
       </div>
 
       <h1 className="title">Tu aimerais faire quoi ?</h1>
